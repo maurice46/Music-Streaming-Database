@@ -74,11 +74,6 @@ repeating or concatenating data, which breaks normalization.
 **Indexes** are applied to `streaming_event` on `user_id` and `song_id` — the
 two columns hit hardest by analytical queries.
 
-**What I would do differently:** Adding a `Song_Featured_Artist` junction table
-would make it easier to assign featured artists at the song level rather than only
-at the album level, making the design more flexible and closer to how a real
-streaming service works.
-
 ---
 
 ## Queries
