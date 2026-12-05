@@ -2,7 +2,6 @@
 
 A relational database for a simple music streaming service, built in MySQL using XAMPP.
 
----
 
 ## ER Diagram
 
