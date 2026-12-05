@@ -109,36 +109,3 @@ JOIN genre ON song_genre.genre_id = genre.genre_id
 GROUP BY genre.genre_name
 ORDER BY average_duration DESC;
 
--- View 1. song_stats — for each song: title, artist name, album name, total stream count, total unique listeners.
-CREATE VIEW song_stats AS
-SELECT song.title, artist.artist_name, album.title, COUNT(streaming_event.stream_id) AS total_streams,
-COUNT(DISTINCT streaming_event.user_id) AS unique_listeners
-FROM song
-JOIN album ON song.album_id = album.album_id
-JOIN artist ON album.primary_artist_id = artist.artist_id
-LEFT JOIN streaming_event ON song.song_id = streaming_event.song_id
-GROUP BY song.song_id, song.title, artist.artist_name, album.title; 
-
--- View 2. user_library — for each user: all liked songs with artist and album.
-CREATE VIEW user_library AS
-SELECT users.username, song.title, artist.artist_name, album.title
-FROM users
-JOIN liked_song ON users.user_id = liked_song.user_id
-JOIN song ON liked_song.song_id = song.song_id
-JOIN album ON song.album_id = album.album_id
-JOIN artist ON album.primary_artist_id = artist.artist_id;
-
--- View 3. artist_popularity — for each artist: total streams, total followers, total songs released.
-CREATE VIEW artist_popularity AS
-SELECT 
-    artist.artist_name, 
-    COUNT(DISTINCT streaming_event.stream_id) AS total_streams,
-    COUNT(DISTINCT user_follows_artist.user_id) AS total_followers,
-    COUNT(DISTINCT song.song_id) AS total_songs
-FROM artist
-LEFT JOIN album ON artist.artist_id = album.primary_artist_id
-LEFT JOIN song ON album.album_id = song.album_id
-LEFT JOIN streaming_event ON song.song_id = streaming_event.song_id
-LEFT JOIN user_follows_artist ON artist.artist_id = user_follows_artist.artist_id
-GROUP BY artist.artist_id, artist.artist_name;
-
