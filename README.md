@@ -1,10 +1,10 @@
 # Music Streaming Database
 
 A relational database for a simplified music streaming service called StreamBase,
-built in MySQL using the XXAMP software. 
+built in MySQL using XAMPP.
 
-Covers the full development lifecycle from requirements analysis and ER diagram 
-through to physical implementation with views, stored procedures, and triggers.
+Covers the development process from requirements analysis and ER diagram
+through to the physical schema, sample data, and analytical SQL queries.
 
 ---
 
@@ -61,7 +61,7 @@ cannot exist without both a `playlist` and a `song`. The same applies to
 `liked_song`, `user_follows_user`, `user_follows_artist`, `song_genre`,
 `artist_genre`, and `album_featured_artist`.
 
-**Song ordering within playlists** is handled by an `order_played` column on
+**Song ordering within playlists** is handled by a `position_number` column on
 `playlist_song`, ensuring each track has a defined position that can be updated
 or reordered without breaking normalization.
 
@@ -103,30 +103,6 @@ streaming service works.
 
 ---
 
-## Views, Procedures & Triggers
-
-**Views**
-| View | Description |
-|------|-------------|
-| `song_stats` | Stream count and unique listeners per song |
-| `user_library` | Each user's liked songs with artist and album |
-| `artist_popularity` | Total streams, followers, and songs per artist |
-
-**Stored Procedures**
-| Procedure | Description |
-|-----------|-------------|
-| `record_stream` | Logs a new streaming event with the current timestamp |
-| `add_song_to_playlist` | Appends a song to a playlist at the next position |
-| `get_user_top_songs` | Returns a user's top N songs by stream count |
-
-**Triggers**
-| Trigger | Description |
-|---------|-------------|
-| `prevent_duplicate_liked_song` | Blocks a user from liking the same song twice |
-| `enforce_explicit_age_gate` | Blocks users under 18 from streaming explicit content |
-
----
-
 ## Sample Data
 
 - 10 users across Free, Premium, and Family subscription tiers
@@ -135,26 +111,3 @@ streaming service works.
 - 100 streaming events across 10 days with varied device types
 - 24 liked songs, 20 user-follow-user relationships, 13 user-follow-artist relationships
 
----
-
-## How to Run
-
-**1. Clone the repository**
-```bash
-git clone https://github.com/maurice46/music-streaming-db
-cd music-streaming-db
-```
-
-**2. Open MySQL and create a database**
-```sql
-CREATE DATABASE music_streaming;
-USE music_streaming;
-```
-
-**3. Run the files in order**
-```sql
-SOURCE 01_create_tables.sql;
-SOURCE 02_insert_data.sql;
-SOURCE 03_queries.sql;
-SOURCE 04_procedure_triggers.sql;
-```
