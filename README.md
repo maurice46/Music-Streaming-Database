@@ -1,7 +1,6 @@
 # Music Streaming Database
 
-A relational database for a simplified music streaming service called StreamBase,
-built in MySQL using XAMPP.
+A relational database for a simple music streaming service, built in MySQL using XAMPP.
 
 Covers the development process from requirements analysis and ER diagram
 through to the physical schema, sample data, and analytical SQL queries.
